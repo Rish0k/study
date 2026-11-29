@@ -1,17 +1,5 @@
-#1
-def f(x):
-    while '!' in x or ',' in x:
-        if '!' in x:
-            x = x.replace('!', '')
-        if ',' in x:
-                    x = x.replace(',', '')
-    return x
-
-
-string = input()
-split_str = string.split()
-for i in range(len(split_str)):
-      split_str[i] = f(split_str[i])
-lenlst = len(split_str)
-result = '_'.join(split_str)
-print(result, lenlst)
+#2
+lst_1 = list(map(int, input().split()))
+lst_2 = list(map(int, input().split()))
+print([x for x in sorted(set(lst_1) - set(lst_2)) if x % 2 == 0])
+print([x for x in sorted(set(lst_1) ^ set(lst_2))])
