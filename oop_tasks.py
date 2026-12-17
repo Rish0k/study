@@ -57,28 +57,60 @@
 # print(long_titles([]))
 
 #OOP.4
-class Pet:
-    def __init__(self, name, energy=50):
-        self.name = name
-        self._set_energy(energy)
+# class Pet:
+#     def __init__(self, name, energy=50):
+#         self.name = name
+#         self._set_energy(energy)
+
+#     @property
+#     def energy(self):
+#         return self._energy
+    
+#     def _set_energy(self, value):
+#         self._energy = max(0, min(100, value))
+
+#     def rest(self):
+#         self._set_energy(self._energy + 20)
+#         return self._energy
+
+#     def play(self):
+#         self._set_energy(self._energy - 15)
+#         return self._energy
+
+# p1 = Pet("a", 85)
+# p2 = Pet('b', 5)
+# print(p1.rest())
+# print(p2.play())
+
+#OOP.5
+class Wallet:
+    def __init__(self, balance=0):
+        self._set_ball(balance)
 
     @property
-    def energy(self):
-        return self._energy
-    
-    def _set_energy(self, value):
-        self._energy = max(0, min(100, value))
+    def balance(self):
+        return self._balance
 
-    def rest(self):
-        self._set_energy(self._energy + 20)
-        return self._energy
+    def _set_ball(self, balance):
+        self._balance = int(balance)
+        if self._balance < 0: self._balance = 0
 
-    def play(self):
-        self._set_energy(self._energy - 15)
-        return self._energy
+    def deposit(self, amount):
+        if amount > 0:
+            self._set_ball(self._balance + amount)
+            return True
+        else: 
+            return False
 
-p1 = Pet("a", 85)
-p2 = Pet('b', 5)
-print(p1.rest())
-print(p2.play())
+    def withdraw(self, amount):
+        if amount > 0 and self._balance >= amount:
+            self._set_ball(self._balance - amount)
+            return True
+        else: 
+            return False
 
+w1 = Wallet(100)
+print(w1.withdraw(120))
+print(w1.balance)
+print(w1.withdraw(30))
+print(w1.balance)
