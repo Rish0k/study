@@ -37,21 +37,48 @@
 # print(c1.increase())
 
 #OOP.3
-class Book:
-    def __init__(self, title, author, pages):
-        self.title = title
-        self.author = author
-        self.pages = pages 
+# class Book:
+#     def __init__(self, title, author, pages):
+#         self.title = title
+#         self.author = author
+#         self.pages = pages 
 
-    def info(self):
-        return f"{self.title} — {self.author} ({self.pages})"
+#     def info(self):
+#         return f"{self.title} — {self.author} ({self.pages})"
     
-    def is_long(self):
-        return self.pages > 300
+#     def is_long(self):
+#         return self.pages > 300
 
-def long_titles(books):
-    return [book.title for book in books if book.is_long()]
+# def long_titles(books):
+#     return [book.title for book in books if book.is_long()]
 
-books = [Book("A", "Ann", 300), Book("B", "Bob", 302)]
-print(long_titles(books))
-print(long_titles([]))
+# books = [Book("A", "Ann", 300), Book("B", "Bob", 302)]
+# print(long_titles(books))
+# print(long_titles([]))
+
+#OOP.4
+class Pet:
+    def __init__(self, name, energy=50):
+        self.name = name
+        self._set_energy(energy)
+
+    @property
+    def energy(self):
+        return self._energy
+    
+    def _set_energy(self, value):
+        self._energy = max(0, min(100, value))
+
+    def rest(self):
+        self._set_energy(self._energy + 20)
+        return self._energy
+
+    def play(self):
+        self._set_energy(self._energy - 15)
+        return self._energy
+
+p1 = Pet("a", 85)
+p2 = Pet('b', 5)
+print(p1.rest())
+print(p2.play())
+
