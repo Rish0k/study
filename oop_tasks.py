@@ -83,34 +83,75 @@
 # print(p2.play())
 
 #OOP.5
-class Wallet:
-    def __init__(self, balance=0):
-        self._set_ball(balance)
+# class Wallet:
+#     def __init__(self, balance=0):
+#         self._set_ball(balance)
 
-    @property
-    def balance(self):
-        return self._balance
+#     @property
+#     def balance(self):
+#         return self._balance
 
-    def _set_ball(self, balance):
-        self._balance = int(balance)
-        if self._balance < 0: self._balance = 0
+#     def _set_ball(self, balance):
+#         self._balance = int(balance)
+#         if self._balance < 0: self._balance = 0
 
-    def deposit(self, amount):
-        if amount > 0:
-            self._set_ball(self._balance + amount)
-            return True
-        else: 
-            return False
+#     def deposit(self, amount):
+#         if amount > 0:
+#             self._set_ball(self._balance + amount)
+#             return True
+#         else: 
+#             return False
 
-    def withdraw(self, amount):
-        if amount > 0 and self._balance >= amount:
-            self._set_ball(self._balance - amount)
-            return True
-        else: 
-            return False
+#     def withdraw(self, amount):
+#         if amount > 0 and self._balance >= amount:
+#             self._set_ball(self._balance - amount)
+#             return True
+#         else: 
+#             return False
 
-w1 = Wallet(100)
-print(w1.withdraw(120))
-print(w1.balance)
-print(w1.withdraw(30))
-print(w1.balance)
+# w1 = Wallet(100)
+# print(w1.withdraw(120))
+# print(w1.balance)
+# print(w1.withdraw(30))
+# print(w1.balance)
+
+#OOP.6
+class Animal:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def info(self):
+        return f"{self.name}, age {self.age}"
+
+    def make_sound(self):
+        return "..."
+
+
+class Dog(Animal):
+    def make_sound(self):
+        return "Woof"
+
+class Cat(Animal):
+    def make_sound(self):
+        return "Meow"
+
+class Bird(Animal):
+    def __init__(self, name, age, can_fly):
+        super().__init__(name, age)
+        self.can_fly = can_fly
+
+    def make_sound(self):
+        return "Chirp"
+
+    def fly(self):
+        if self.can_fly:
+            return "Flying"
+        else:
+            return "Cannot fly"
+
+print(Bird('Kiwi', 2, False).fly())
+print(Bird('Rio', 1, True).fly())
+print(Dog('Rio', 1).make_sound())
+
+    
