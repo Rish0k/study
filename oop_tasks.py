@@ -265,33 +265,58 @@
 # print(sh1.remove("Bob"))   
 
 #OOP.9
-from math import pi
-from abc import ABC, abstractmethod 
+# from math import pi
+# from abc import ABC, abstractmethod 
 
-class Shape(ABC):
-    @abstractmethod
-    def area(self):
-        pass
+# class Shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         pass
 
-class Rectangle(Shape):
-    def __init__(self, width, height):
-        self.width = width
-        self.height = height
+# class Rectangle(Shape):
+#     def __init__(self, width, height):
+#         self.width = width
+#         self.height = height
 
-    def area(self):
-        return self.width * self.height
+#     def area(self):
+#         return self.width * self.height
          
 
-class Circle(Shape):
-    def __init__(self, radius):
-        self.radius = radius
+# class Circle(Shape):
+#     def __init__(self, radius):
+#         self.radius = radius
 
-    def area(self):
-        return pi * (self.radius)**2
+#     def area(self):
+#         return pi * (self.radius)**2
 
-def total_area(shapes):
-    return sum(shape.area() for shape in shapes)
+# def total_area(shapes):
+#     return sum(shape.area() for shape in shapes)
 
-examples_of_shapes = (Circle(2), Rectangle(4, 5))
-print(total_area(examples_of_shapes))
-print(total_area([]))
+# examples_of_shapes = (Circle(2), Rectangle(4, 5))
+# print(total_area(examples_of_shapes))
+# print(total_area([]))
+
+#OOP.10
+class Ticket:
+    total = 0
+
+    def __init__(self, name):
+        self.name = name
+        Ticket.total += 1
+
+    @classmethod
+    def from_text(cls, text):
+        new_text = text.strip()
+        return cls(new_text)
+
+    @staticmethod
+    def valid_name(text):
+        return bool(text.strip())
+
+t1 = ''
+t2 = "  Ann "
+print(Ticket.valid_name(t1))
+print(Ticket.valid_name(t2))
+print(Ticket.from_text(t2).name)
+print(Ticket.from_text(t1).name)
+print(Ticket.total)
