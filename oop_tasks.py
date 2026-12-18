@@ -201,65 +201,97 @@
 
 #OOP.8
 
-class Animal:
-    def __init__(self, name, age):
-        self.name = name
-        self.age = age
+# class Animal:
+#     def __init__(self, name, age):
+#         self.name = name
+#         self.age = age
 
-    def info(self):
-        return f"{self.name}, age {self.age}"
+#     def info(self):
+#         return f"{self.name}, age {self.age}"
 
-    def make_sound(self):
-        return "..."
+#     def make_sound(self):
+#         return "..."
 
-class Dog(Animal):
-    def make_sound(self):
-        return "Woof"
+# class Dog(Animal):
+#     def make_sound(self):
+#         return "Woof"
 
-class Cat(Animal):
-    def make_sound(self):
-        return "Meow"
+# class Cat(Animal):
+#     def make_sound(self):
+#         return "Meow"
 
-class Bird(Animal):
-    def __init__(self, name, age, can_fly):
-        super().__init__(name, age)
-        self.can_fly = can_fly
+# class Bird(Animal):
+#     def __init__(self, name, age, can_fly):
+#         super().__init__(name, age)
+#         self.can_fly = can_fly
 
-    def make_sound(self):
-        return "Chirp"
+#     def make_sound(self):
+#         return "Chirp"
 
-    def fly(self):
-        if self.can_fly:
-            return "Flying"
-        else:
-            return "Cannot fly"
+#     def fly(self):
+#         if self.can_fly:
+#             return "Flying"
+#         else:
+#             return "Cannot fly"
     
-class Shelter:
-    def __init__(self):
-        self._animals = []
+# class Shelter:
+#     def __init__(self):
+#         self._animals = []
 
-    def add(self, animal):
-        self._animals.append(animal)
+#     def add(self, animal):
+#         self._animals.append(animal)
 
-    def names(self):
-        return [animal.name for animal in self._animals]
+#     def names(self):
+#         return [animal.name for animal in self._animals]
 
-    def sounds(self):
-        return [f"{animal.name}: {animal.make_sound()}" for animal in self._animals]
+#     def sounds(self):
+#         return [f"{animal.name}: {animal.make_sound()}" for animal in self._animals]
 
-    def remove(self, name):
-        for i, animal in enumerate(self._animals):
-            if animal.name == name:
-                self._animals.pop(i)
-                return True
-        return False
+#     def remove(self, name):
+#         for i, animal in enumerate(self._animals):
+#             if animal.name == name:
+#                 self._animals.pop(i)
+#                 return True
+#         return False
 
 
-sh1 = Shelter()
-sh1.add(Dog("Rex", 2))
-sh1.add(Cat("Mia", 1))
+# sh1 = Shelter()
+# sh1.add(Dog("Rex", 2))
+# sh1.add(Cat("Mia", 1))
 
-print(sh1.sounds())        
-print(sh1.remove("Rex"))   
-print(sh1.names())         
-print(sh1.remove("Bob"))   
+# print(sh1.sounds())        
+# print(sh1.remove("Rex"))   
+# print(sh1.names())         
+# print(sh1.remove("Bob"))   
+
+#OOP.9
+from math import pi
+from abc import ABC, abstractmethod 
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+         
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return pi * (self.radius)**2
+
+def total_area(shapes):
+    return sum(shape.area() for shape in shapes)
+
+examples_of_shapes = (Circle(2), Rectangle(4, 5))
+print(total_area(examples_of_shapes))
+print(total_area([]))
